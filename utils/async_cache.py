@@ -18,17 +18,23 @@ class RedisCacheManager:
     Redis缓存管理器，用于初始化和管理Redis客户端
     """
 
-    def __init__(self, host="localhost", port=6379, db=0, **kwargs):
+    def __init__(
+        self, client: Redis = None, host="localhost", port=6379, db=0, **kwargs
+    ):
         """
         初始化Redis缓存管理器
 
         Args:
+            client: Redis客户端实例
             host: Redis主机地址
             port: Redis端口
             db: Redis数据库编号
             **kwargs: 传递给Redis客户端的其他参数
         """
-        self.client = Redis(host=host, port=port, db=db, **kwargs)
+        if client:  # 如果提供了自定义的Redis客户端，则使用它
+            self.client = client
+        else:
+            self.client = Redis(host=host, port=port, db=db, **kwargs)
 
     def cache(
         self,
