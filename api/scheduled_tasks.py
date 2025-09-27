@@ -11,7 +11,7 @@ from redbeat.schedulers import RedBeatSchedulerEntry
 from celery_app.main import app
 from utils.response_utils import APIResponse
 
-router = APIRouter(prefix="/tasks", tags=["tasks"])
+router = APIRouter(prefix="/scheduled_task", tags=["tasks"])
 
 
 def get_redis_client():
